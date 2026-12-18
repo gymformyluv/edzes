@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Edzésnapló</title>
-<meta name="claude:search" content="Japános, sakuravirágos edzésnapló webapp telefonra. Naponként kiválasztható dátum, feloldható jutalmak külön fülön, havi összefoglaló kártya fotóval, elmenthető és újra betölthető edzések, heti cél, kardiónapló perccel és km-rel, edzéstípus (láb, kardió, kar, hát, váll, pihenőnap), saját gyakorlatok súllyal és ismétléssel, megjegyzés, fejlődési grafikon, naptár és rekordok. Rózsaszín liliomos háttér, hulló szirmok, motiváló üzenetek. Workout log, fitness tracker.">
+<meta name="claude:search" content="Japános, sakuravirágos edzésnapló webapp telefonra. Naponként kiválasztható dátum, feloldható jutalmak külön fülön, havi összefoglaló kártya fotóval, elmenthető és újra betölthető edzések, heti cél, kardiónapló perccel és km-rel, edzéstípus (láb, kardió, kar, hát, váll, pihenőnap), saját gyakorlatok súllyal és ismétléssel, dropszettekkel, megjegyzés, fejlődési grafikon, naptár és rekordok. Rózsaszín liliomos háttér, hulló szirmok, motiváló üzenetek. Workout log, fitness tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -129,9 +129,16 @@ button:active{transform:scale(.94)}
 .exh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .exh b{flex:1;font:700 18px/1.2 "Shippori Mincho",serif;overflow-wrap:anywhere}
 .del{min-height:36px;padding:0 12px;border-radius:18px;color:var(--shu);font-size:14px;font-weight:600;border:1px solid color-mix(in srgb,var(--shu) 35%,transparent)}
-.set{display:grid;grid-template-columns:28px minmax(0,1fr) auto minmax(0,1fr) auto 40px;align-items:center;gap:6px;margin-top:6px;font-size:15px;color:var(--mute)}
+.set{display:grid;grid-template-columns:24px minmax(0,1fr) auto minmax(0,1fr) auto 38px 34px;align-items:center;gap:6px;margin-top:6px;font-size:15px;color:var(--mute)}
 .set input,.cset input{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.06));padding:0 10px;font-size:16px;color:var(--ink);text-align:right}
-.set .x{width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--mute)}
+.set .x{width:34px;height:40px;border-radius:50%;font-size:20px;color:var(--mute)}
+.set .dbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--sak);color:var(--sak);font:800 16px/1 "Shippori Mincho",serif}
+.set .dbtn[aria-pressed=true]{background:var(--sak);color:#fff}
+.drop{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto 34px;align-items:center;gap:6px;margin:4px 0 0 18px;font-size:13px;color:var(--sak);animation:slin .3s ease}
+.drop input{width:100%;height:36px;border-radius:9px;border:1px dashed color-mix(in srgb,var(--sak) 55%,transparent);background:var(--sakS);padding:0 8px;font-size:16px;color:var(--ink);text-align:right}
+.drop .x{width:34px;height:34px;font-size:17px;color:var(--mute)}
+.drop b{font:800 13px "Shippori Mincho",serif;white-space:nowrap}
+.adrop{margin:4px 0 2px 42px;min-height:30px;padding:0 10px;border-radius:15px;font-size:13px;font-weight:600;color:var(--sak)}
 .addset{margin-top:8px;min-height:40px;padding:0 12px;border-radius:20px;color:var(--sak);font-weight:600;font-size:15px;background:var(--sakS)}
 .addf{display:flex;gap:8px}
 .addf input,textarea{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.06));padding:0 14px;font-size:16px}
@@ -352,6 +359,8 @@ nav button[aria-current=true]{color:var(--sak);background:var(--sakS)}
 .box h3{margin:0;font:700 17px/1.2 "Shippori Mincho",serif;color:var(--mute)}
 .box p{white-space:pre-line;margin:8px 0 18px;font:800 clamp(22px,6.5vw,28px)/1.3 "Shippori Mincho",serif;text-wrap:balance}
 .box p.long{font:600 18px/1.5 "Shippori Mincho",serif;text-align:left}
+.box .tap{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+#modal{cursor:pointer}
 .box ul{list-style:none;padding:0;margin:-8px 0 16px;color:var(--shu);font-weight:700}
 .box .btn{width:100%}
 .ck circle{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s ease forwards}
@@ -378,7 +387,7 @@ nav button[aria-current=true]{color:var(--sak);background:var(--sakS)}
 <button type="button" data-v="jut" aria-current="false"><b>賞</b>Jutalom</button>
 <button type="button" data-v="ment" aria-current="false"><b>保</b>Mentés</button>
 </div></nav>
-<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mText"><div class="box"><div class="ic" id="mIcon"></div><h3 id="mTitle2"></h3><p id="mText"></p><ul id="mList"></ul><button class="btn" id="mOk" type="button">Köszönöm</button></div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mText"><div class="box"><div class="ic" id="mIcon"></div><h3 id="mTitle2"></h3><p id="mText"></p><ul id="mList"></ul><small class="tap">Koppints bárhová a bezáráshoz</small></div></div>
 <div id="imgv" role="dialog" aria-modal="true" aria-label="Havi kártya"><div><img id="imgvImg" alt="Havi összefoglaló kártya"><p>Tartsd nyomva a képet, és válaszd a „Mentés a Fotókba” lehetőséget.</p><div class="row"><button class="btn" id="imgShare" type="button">Megosztás / mentés</button><button class="btn ghost" id="imgClose" type="button">Bezárás</button></div></div></div>
 <div id="gq" role="dialog" aria-modal="true" aria-labelledby="gqT"><div class="box"><div class="ic"><svg><use href="#sak"/></svg></div><h3 id="gqH">Új hét kezdődik</h3><p id="gqT">Hány edzés legyen a heti cél?</p><div class="gqb" id="gqB"></div></div></div>
 <div id="toast" role="status"><span id="tText"></span><button id="tBtn" type="button"></button></div>
@@ -407,7 +416,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const pad=n=>String(n).padStart(2,"0");
 const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=k=>{const p=k.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])};
-const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const DAY_START=4;
+const today=()=>{const d=new Date(Date.now()-DAY_START*3600e3);d.setHours(0,0,0,0);return d};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const monday=d=>addD(d,-((d.getDay()+6)%7));
 const HU=["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
@@ -445,17 +455,17 @@ const ICON_CK='<svg class="ck" viewBox="0 0 72 72"><circle cx="36" cy="36" r="32
 const ICON_HEART='<svg class="beat" viewBox="0 0 24 22"><use href="#heart"/></svg>';
 const ICON_SAK='<svg><use href="#sak"/></svg>';
 const ICON_GIFT='<svg><use href="#gift"/></svg>';
-const modal=(title,text,icon,cls,list)=>{$("mTitle2").textContent=title;$("mText").textContent=text;$("mText").classList.toggle("long",text.length>70);$("mIcon").innerHTML=icon;$("mIcon").className="ic "+(cls||"");$("mList").innerHTML=(list||[]).map(x=>`<li>${esc(x)}</li>`).join("");$("modal").classList.add("on");setTimeout(()=>$("mOk").focus(),50)};
+const modal=(title,text,icon,cls,list)=>{$("mTitle2").textContent=title;$("mText").textContent=text;$("mText").classList.toggle("long",text.length>70);$("mIcon").innerHTML=icon;$("mIcon").className="ic "+(cls||"");$("mList").innerHTML=(list||[]).map(x=>`<li>${esc(x)}</li>`).join("");$("modal").classList.add("on")};
 let afterClose=null;
 const closeM=()=>{$("modal").classList.remove("on");if(afterClose){const f=afterClose;afterClose=null;setTimeout(f,250)}};
-$("mOk").onclick=closeM;$("modal").onclick=e=>{if(e.target.id==="modal")closeM()};
+$("modal").onclick=closeM;
 const fx=$("fx");
 const hearts=()=>{let h="";const cs=["#e86b88","#f29ab0","#d4607b","#ffb3c4","#c3392e"];for(let i=0;i<20;i++){h+=`<svg class="fh" style="left:${Math.random()*95}%;--s:${16+Math.random()*22}px;--c:${cs[i%5]};--d:${2.6+Math.random()*1.6}s;--dl:${Math.random()*.9}s;--x:${(Math.random()*80-40).toFixed(0)}px"><use href="#heart"/></svg>`}fx.insertAdjacentHTML("beforeend",h);setTimeout(()=>fx.innerHTML="",5200)};
 const confetti=()=>{let h="";const cs=["#e86b88","#f29ab0","#c3392e","#ffd2dc","#9a86c4","#f7c66b"];for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=120+Math.random()*220;h+=`<svg class="cf" style="--s:${10+Math.random()*12}px;--c:${cs[i%6]};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r+160).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg"><use href="${i%2?"#pet":"#sak"}"/></svg>`}fx.insertAdjacentHTML("beforeend",h);setTimeout(()=>fx.innerHTML="",2000)};
 
 /* day view */
 const allNames=()=>{const m=new Map();for(const k in S.days)for(const e of S.days[k].ex){const n=norm(e.name);if(n&&!m.has(n))m.set(n,e.name.trim())}return[...m.values()].sort((a,b)=>a.localeCompare(b,"hu"))};
-const strHTML=e=>`<li class="ex" data-id="${esc(e.id)}"><div class="exh"><b>${esc(e.name)}</b><button class="del" type="button" data-a="delEx">Törlés</button></div>${e.sets.map((s,i)=>`<div class="set"><span>${i+1}.</span><input inputmode="decimal" data-a="kg" data-i="${i}" value="${esc(s.kg)}" placeholder="0" aria-label="${i+1}. sorozat súly"><span>kg ×</span><input inputmode="numeric" data-a="r" data-i="${i}" value="${esc(s.r)}" placeholder="0" aria-label="${i+1}. sorozat ismétlés"><span>ism.</span><button class="x" type="button" data-a="delSet" data-i="${i}" aria-label="Sorozat törlése">×</button></div>`).join("")}<button class="addset" type="button" data-a="addSet">+ Sorozat</button></li>`;
+const strHTML=e=>`<li class="ex" data-id="${esc(e.id)}"><div class="exh"><b>${esc(e.name)}</b><button class="del" type="button" data-a="delEx">Törlés</button></div>${e.sets.map((s,i)=>`<div class="set"><span>${i+1}.</span><input inputmode="decimal" data-a="kg" data-i="${i}" value="${esc(s.kg)}" placeholder="0" aria-label="${i+1}. sorozat súly"><span>kg</span><input inputmode="numeric" data-a="r" data-i="${i}" value="${esc(s.r)}" placeholder="0" aria-label="${i+1}. sorozat ismétlés"><span>ism.</span><button class="dbtn" type="button" data-a="drop" data-i="${i}" aria-pressed="${!!(s.d&&s.d.length)}" aria-label="Dropszett">D</button><button class="x" type="button" data-a="delSet" data-i="${i}" aria-label="Sorozat törlése">×</button></div>${(s.d||[]).map((x,j)=>`<div class="drop"><b>↳ D</b><input inputmode="decimal" data-a="dkg" data-i="${i}" data-j="${j}" value="${esc(x.kg)}" placeholder="0" aria-label="Drop súly"><span>kg</span><input inputmode="numeric" data-a="dr" data-i="${i}" data-j="${j}" value="${esc(x.r)}" placeholder="0" aria-label="Drop ismétlés"><span>ism.</span><button class="x" type="button" data-a="delDrop" data-i="${i}" data-j="${j}" aria-label="Drop törlése">×</button></div>`).join("")}${s.d&&s.d.length?`<button class="adrop" type="button" data-a="addDrop" data-i="${i}">+ újabb drop</button>`:""}`).join("")}<button class="addset" type="button" data-a="addSet">+ Sorozat</button></li>`;
 const cardHTML=e=>`<li class="ex" data-id="${esc(e.id)}"><div class="exh"><b>${esc(e.name)}</b><span class="tag">Kardió</span><button class="del" type="button" data-a="delEx">Törlés</button></div><div class="cset"><label>perc<input inputmode="decimal" data-a="min" value="${esc(e.c.min)}" placeholder="0"></label><label>km<input inputmode="decimal" data-a="km" value="${esc(e.c.km)}" placeholder="0"></label><label>kcal<input inputmode="numeric" data-a="kcal" value="${esc(e.c.kcal)}" placeholder="0"></label></div></li>`;
 const exHTML=e=>isC(e)?cardHTML(e):strHTML(e);
 const CW=["fut","bicikl","bring","kerékpár","spinning","ellipt","lépcső","séta","gyalog","evez","kötél","úsz","taposó","stepper","cardio","kardió","zumba","aerobic","hiit"];
@@ -488,6 +498,7 @@ const renderDay=()=>{
  $("quick").innerHTML=(S.tpl.length?`<small>Mentett edzés betöltése:</small>`+S.tpl.map(t=>`<button type="button" class="qc" data-load="${esc(t.id)}">${esc(t.name)}</button>`).join(""):"")+(d.ex.length?`<button type="button" class="qc add" data-go="ment">+ Mai edzés elmentése</button>`:"");
 };
 const go=d=>{cur=d;renderDay()};
+const dayCheck=()=>{const t=today();if(+t!==+cur){cur=t;renderDay();if(needGoal())askGoal()}};setInterval(()=>{if(document.visibilityState==="visible"&&!document.activeElement?.matches?.("input,textarea"))dayCheck()},60000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const t=today();if(+t!==+cur){cur=t;renderDay();if(needGoal())askGoal();if($("v-fejl").classList.contains("on"))renderProg()}}});
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const d=day(key(cur)),t=b.dataset.t;
  if(t==="rest"){if(!d.rest){d.rest=true;d.done=true;modal("Pihenőnap",REST,ICON_HEART,"rest");hearts()}else{d.rest=false;d.done=false}}
@@ -495,8 +506,11 @@ $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const d=da
  save();renderDay()};
 $("addForm").onsubmit=e=>{e.preventDefault();const n=$("exName").value.trim();if(!n)return;const dd=day(key(cur));dd.ex.push(kindFor(n,dd)==="cardio"?{id:uid(),name:n,kind:"cardio",sets:[],c:{min:"",km:"",kcal:""}}:{id:uid(),name:n,sets:[{kg:"",r:""}]});$("exName").value="";save();renderDay()};
 const findEx=li=>{const d=day(key(cur));return[d,d.ex.findIndex(x=>x.id===li.dataset.id)]};
-$("exList").addEventListener("input",e=>{const a=e.target.dataset.a;if(!["kg","r","min","km","kcal"].includes(a))return;const[d,i]=findEx(e.target.closest(".ex"));if(i<0)return;const x=d.ex[i];if(isC(x)){x.c[a]=e.target.value}else x.sets[+e.target.dataset.i][a]=e.target.value;saveSoon()});
+$("exList").addEventListener("input",e=>{const a=e.target.dataset.a;if(!["kg","r","min","km","kcal","dkg","dr"].includes(a))return;const[d,i]=findEx(e.target.closest(".ex"));if(i<0)return;const x=d.ex[i];if(isC(x)){x.c[a]=e.target.value}else if(a==="dkg"||a==="dr"){const dd=x.sets[+e.target.dataset.i].d[+e.target.dataset.j];if(dd)dd[a==="dkg"?"kg":"r"]=e.target.value}else x.sets[+e.target.dataset.i][a]=e.target.value;saveSoon()});
 $("exList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const li=b.closest(".ex"),[d,i]=findEx(li);if(i<0)return;const a=b.dataset.a,k=key(cur);
+ if(a==="drop"){const s=d.ex[i].sets[+b.dataset.i];if(s.d&&s.d.length){const old=s.d;s.d=[];save();renderDay();if(old.some(x=>num(x.kg)||num(x.r))){const k0=key(cur),id=li.dataset.id,si=+b.dataset.i;toast("Drop törölve","Visszavonás",()=>{const ee=day(k0).ex.find(x=>x.id===id);if(ee&&ee.sets[si]){ee.sets[si].d=old;save();renderDay()}})}}else{s.d=[{kg:"",r:""}];save();renderDay();const q=$("exList").querySelectorAll(`[data-id="${CSS.escape(li.dataset.id)}"] input[data-a=dkg][data-i="${b.dataset.i}"]`);q[0]?.focus()}}
+ if(a==="addDrop"){const s=d.ex[i].sets[+b.dataset.i];(s.d=s.d||[]).push({kg:"",r:""});save();renderDay()}
+ if(a==="delDrop"){const s=d.ex[i].sets[+b.dataset.i];s.d.splice(+b.dataset.j,1);save();renderDay()}
  if(a==="addSet"){const s=d.ex[i].sets,l=s[s.length-1]||{kg:""};s.push({kg:l.kg,r:""});save();renderDay();const ins=$("exList").querySelectorAll(`[data-id="${CSS.escape(li.dataset.id)}"] input[data-a=r]`);ins[ins.length-1]?.focus()}
  if(a==="delSet"){d.ex[i].sets.splice(+b.dataset.i,1);if(!d.ex[i].sets.length)d.ex[i].sets.push({kg:"",r:""});save();renderDay()}
  if(a==="delEx"){li.classList.add("out");setTimeout(()=>{const dd=day(k),j=dd.ex.findIndex(x=>x.id===li.dataset.id);if(j<0)return;const [rm]=dd.ex.splice(j,1);save();renderDay();toast(`„${rm.name}” törölve`,"Visszavonás",()=>{day(k).ex.splice(j,0,rm);save();renderDay()})},250)}
@@ -573,7 +587,7 @@ $("nextM").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);re
 /* rewards */
 const monthText=k=>{const i=S.rw.filter(x=>x[0]==="m").sort().indexOf("m"+k);return RW_MS[i]||RW_M_DEF};
 const monthWork=(y,m)=>{let n=0;for(const k in S.days){const x=parse(k);if(x.getFullYear()===y&&x.getMonth()===m&&work(S.days[k]))n++}return n};
-const renderRewards=()=>{const tot=totalWork(),now=new Date(),cm=monthWork(now.getFullYear(),now.getMonth());let h="",nextShown=false;
+const renderRewards=()=>{const tot=totalWork(),now=today(),cm=monthWork(now.getFullYear(),now.getMonth());let h="",nextShown=false;
  for(const[n,s]of RW_W){if(S.rw.includes("w"+n))h+=`<li class="rw on"><span class="rn">${n}.</span><button type="button" data-rw="w${n}">${esc(s.split("\n")[0].slice(0,60))}…</button></li>`;
   else{const nx=!nextShown;nextShown=true;h+=`<li class="rw${nx?" next":""}"><span class="rn">${n}.</span><span class="rl"><svg><use href="#lock"/></svg>${nx?`Még ${n-tot} edzés, és kinyílik`:`${n}. edzésnél nyílik`}</span></li>`}}
  h+=`<li class="rw next"><span class="rn">月</span><span class="rl"><svg><use href="#lock"/></svg>${cm>=MONTH_GOAL?`Havi jutalom: megvan a ${MONTH_GOAL} edzés! A hónap végén kinyílik.`:`Havi jutalom: ${MONTH_GOAL} edzés kell ebben a hónapban (most ${cm}/${MONTH_GOAL})`}</span></li>`;
@@ -593,7 +607,7 @@ const fmtN=n=>Math.round(n).toLocaleString("hu-HU");
 const monthStats=(y,mm)=>{const o={w:0,r:0,cmin:0,ckm:0,ton:0,pr:0,happy:0,cnt:{}};TYPES.forEach(([id])=>o.cnt[id]=0);const bestSoFar=new Map();
  for(const k of Object.keys(S.days).sort()){const d=S.days[k],x=parse(k),inM=x.getFullYear()===y&&x.getMonth()===mm;
   for(const e of d.ex){const c=isC(e),v=c?cv(e,"min"):best(e),nm=norm(e.name)+(c?"|c":"");if(v){const pb=bestSoFar.get(nm)||0;if(inM&&pb>0&&v>pb)o.pr++;if(v>pb)bestSoFar.set(nm,v)}
-   if(inM){if(c){o.cmin+=num(e.c.min);o.ckm+=num(e.c.km)}else for(const s of e.sets)o.ton+=num(s.kg)*num(s.r)}}
+   if(inM){if(c){o.cmin+=num(e.c.min);o.ckm+=num(e.c.km)}else for(const s of e.sets){o.ton+=num(s.kg)*num(s.r);for(const x of s.d||[])o.ton+=num(x.kg)*num(x.r)}}}
   if(!inM||!active(d))continue;if(d.rest){o.r++;continue}o.w++;if(d.mood===3)o.happy++;d.types.forEach(tp=>{if(tp in o.cnt)o.cnt[tp]++})}
  const top=TYPES.filter(([id])=>o.cnt[id]>0).sort((a,b)=>o.cnt[b[0]]-o.cnt[a[0]])[0];o.top=top?top[1]:"–";return o};
 const renderSum=(y,mm)=>{const o=monthStats(y,mm),k=`${y}-${pad(mm+1)}`;sumData={y,mm,o};
@@ -636,10 +650,10 @@ $("imgShare").onclick=async()=>{if(!cardBlob||!sumData)return;const fn=`edzesnap
 
 /* saved workouts */
 const tName=ids=>ids.map(id=>(TYPES.find(t=>t[0]===id)||[,""])[1]).filter(Boolean);
-const setSum=e=>{if(isC(e))return[num(e.c.min)&&`${num(e.c.min)} perc`,num(e.c.km)&&`${num(e.c.km)} km`,num(e.c.kcal)&&`${num(e.c.kcal)} kcal`].filter(Boolean).join(", ")||"kardió";const s=e.sets.filter(x=>num(x.kg)||num(x.r));if(!s.length)return`${e.sets.length} sorozat`;return s.map(x=>num(x.kg)?`${num(x.kg)}×${num(x.r)||"–"}`:`${num(x.r)} ism.`).join(", ")};
+const setSum=e=>{if(isC(e))return[num(e.c.min)&&`${num(e.c.min)} perc`,num(e.c.km)&&`${num(e.c.km)} km`,num(e.c.kcal)&&`${num(e.c.kcal)} kcal`].filter(Boolean).join(", ")||"kardió";const s=e.sets.filter(x=>num(x.kg)||num(x.r));if(!s.length)return`${e.sets.length} sorozat`;return s.map(x=>(num(x.kg)?`${num(x.kg)}×${num(x.r)||"–"}`:`${num(x.r)} ism.`)+((x.d||[]).filter(y=>num(y.kg)||num(y.r)).map(y=>` → D ${num(y.kg)}×${num(y.r)||"–"}`).join(""))).join(", ")};
 const fmtD=d=>`${MO[d.getMonth()]} ${d.getDate()}.`;
 const loadTpl=id=>{const t=S.tpl.find(x=>x.id===id);if(!t)return;const k=key(cur),d=day(k),before=JSON.stringify(d);
- for(const e of t.ex)d.ex.push(isC(e)?{id:uid(),name:e.name,kind:"cardio",sets:[],c:{...e.c}}:{id:uid(),name:e.name,sets:e.sets.map(s=>({kg:s.kg,r:s.r}))});
+ for(const e of t.ex)d.ex.push(isC(e)?{id:uid(),name:e.name,kind:"cardio",sets:[],c:{...e.c}}:{id:uid(),name:e.name,sets:e.sets.map(s=>({kg:s.kg,r:s.r,...(s.d&&s.d.length?{d:s.d.map(x=>({kg:x.kg,r:x.r}))}:{})}))});
  d.rest=false;if(!d.types.length)d.types=[...t.types];save();show("nap");
  toast(`„${t.name}” betöltve`,"Visszavonás",()=>{S.days[k]=JSON.parse(before);save();renderDay()})};
 const renderSave=()=>{const d=peek(key(cur))||blank();
@@ -651,7 +665,7 @@ const renderSave=()=>{const d=peek(key(cur))||blank();
  $("tplList").innerHTML=S.tpl.map(t=>`<li class="tpl"><b>${esc(t.name)}</b><small>${esc([tName(t.types).join(", "),t.ex.length+" gyakorlat"].filter(Boolean).join(" · "))}</small><span class="exn">${esc(t.ex.map(e=>e.name).join(" · "))}</span><div class="row"><button class="btn" type="button" data-load="${esc(t.id)}">Betöltés: ${esc(fmtD(cur))}</button><button class="del" type="button" data-del="${esc(t.id)}">Törlés</button></div></li>`).join("")};
 $("svForm").onsubmit=e=>{e.preventDefault();const d=peek(key(cur));if(!d||!d.ex.length)return;
  const name=$("svName").value.trim()||tName(d.types).join(" + ")||`Edzés · ${fmtD(cur)}`;
- const t={id:uid(),name,types:[...d.types],ex:d.ex.map(x=>isC(x)?{name:x.name,kind:"cardio",sets:[],c:{...x.c}}:{name:x.name,sets:x.sets.map(s=>({kg:s.kg,r:s.r}))})};
+ const t={id:uid(),name,types:[...d.types],ex:d.ex.map(x=>isC(x)?{name:x.name,kind:"cardio",sets:[],c:{...x.c}}:{name:x.name,sets:x.sets.map(s=>({kg:s.kg,r:s.r,...(s.d&&s.d.length?{d:s.d.map(x=>({kg:x.kg,r:x.r}))}:{})}))})};
  const i=S.tpl.findIndex(x=>norm(x.name)===norm(name));if(i>=0){t.id=S.tpl[i].id;S.tpl.splice(i,1)}
  S.tpl.unshift(t);$("svName").value="";save();renderSave();toast(i>=0?`„${name}” frissítve`:`„${name}” elmentve`)};
 document.addEventListener("click",e=>{const l=e.target.closest("[data-load]");if(l){loadTpl(l.dataset.load);return}
@@ -675,7 +689,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 
 /* start */
 renderDay();showQuote();
-{if(!S.since)S.since=ymK(new Date());const nm=ymK(new Date()),newM=[];let [y,m]=S.since.split("-").map(Number);
+{if(!S.since)S.since=ymK(today());const nm=ymK(today()),newM=[];let [y,m]=S.since.split("-").map(Number);
  while(`${y}-${pad(m)}`<nm){const k="m"+`${y}-${pad(m)}`;if(!S.rw.includes(k)){S.rw.push(k);newM.push(k)}m++;if(m>12){m=1;y++}}
  save();
  if(newM.length){const k=newM[newM.length-1];setTimeout(()=>{showRw(k);confetti();if(needGoal())afterClose=()=>askGoal()},700)}
